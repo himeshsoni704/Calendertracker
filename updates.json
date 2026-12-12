@@ -1,0 +1,8 @@
+{
+  "last_run": null,
+  "checked": 0,
+  "errors": 0,
+  "changes": [],
+  "hashes": {},
+  "notes": "Monitoring activates when GitHub Actions workflow first runs; no official dates auto-verified."
+}

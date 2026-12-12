@@ -11,7 +11,7 @@ for row in TARGETS:
     url=row['url']; key=row['id']
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; InternshipMonitoring/1.0; personal research tracker)','Accept':'text/html'})
-        with urllib.request.urlopen(req,timeout=14) as res:
+        with urllib.request.urlopen(req,timeout=6) as res:
             if 'text/html' not in res.headers.get('Content-Type','').lower():
                 raise ValueError('Not an HTML page')
             content=res.read(1_000_000).decode('utf-8','ignore')
@@ -27,7 +27,7 @@ for row in TARGETS:
     except Exception as exc:
         errors+=1
         print('Unable to check',row['name'],type(exc).__name__,str(exc)[:90])
-    time.sleep(0.4)
+    time.sleep(0.08)
 # Retain recent signals for discovery; do not create artificial or guaranteed deadlines.
 recent=[]; seen=set()
 for e in changes+(OLD.get('changes') or []):
